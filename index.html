@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inkwell - Blog Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <span class="brand-icon">✦</span> Inkwell
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#articles">Articles</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    </ul>
+                    <div class="nav-auth" id="authButtons">
+                        <a href="login.html" class="btn btn-outline-primary">Sign In</a>
+                        <a href="register.html" class="btn btn-primary">Join Now</a>
+                    </div>
+                    <div class="nav-auth d-none" id="userMenu">
+                        <a href="create-post.html" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Post</a>
+                        <div class="dropdown">
+                            <button class="btn btn-user dropdown-toggle" data-bs-toggle="dropdown">
+                                <span class="user-avatar" id="userAvatar">U</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" id="profileName">Profile</a></li>
+                                <li><a class="dropdown-item" href="my-posts.html">My Posts</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" id="logoutBtn">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Stories that <span class="highlight">Inspire</span></h1>
+                <p class="hero-subtitle">Discover thoughtful articles, creative ideas, and unique perspectives from writers around the world.</p>
+                <div class="hero-search">
+                    <input type="text" placeholder="Search articles..." class="form-control" id="searchInput">
+                    <button class="btn btn-primary"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Articles Section -->
+                <section class="articles-section" id="articles">
+                    <div class="section-header">
+                        <h2>Latest Articles</h2>
+                        <div class="filter-tabs">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="technology">Technology</button>
+                            <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+                            <button class="filter-btn" data-filter="travel">Travel</button>
+                        </div>
+                    </div>
+                    
+                    <div class="articles-grid" id="articlesGrid">
+                        <!-- Articles will be loaded dynamically -->
+                    </div>
+                    
+                    <div class="no-articles d-none" id="noArticles">
+                        <i class="bi bi-journal-x"></i>
+                        <h3>No articles yet</h3>
+                        <p>Be the first to share your story!</p>
+                        <a href="create-post.html" class="btn btn-primary">Create Post</a>
+                    </div>
+                </section>
+
+                <!-- Sidebar -->
+                <aside class="sidebar" id="categories">
+                    <!-- Categories Widget -->
+                    <div class="widget">
+                        <h3 class="widget-title">Categories</h3>
+                        <ul class="category-list" id="categoryList">
+                            <li><a href="#" data-category="all"><span class="cat-icon">📚</span> All Posts <span class="count" id="countAll">0</span></a></li>
+                            <li><a href="#" data-category="technology"><span class="cat-icon">💻</span> Technology <span class="count" id="countTechnology">0</span></a></li>
+                            <li><a href="#" data-category="lifestyle"><span class="cat-icon">🌿</span> Lifestyle <span class="count" id="countLifestyle">0</span></a></li>
+                            <li><a href="#" data-category="travel"><span class="cat-icon">✈️</span> Travel <span class="count" id="countTravel">0</span></a></li>
+                            <li><a href="#" data-category="food"><span class="cat-icon">🍳</span> Food <span class="count" id="countFood">0</span></a></li>
+                            <li><a href="#" data-category="health"><span class="cat-icon">💪</span> Health <span class="count" id="countHealth">0</span></a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Popular Posts Widget -->
+                    <div class="widget">
+                        <h3 class="widget-title">Popular Posts</h3>
+                        <div class="popular-posts" id="popularPosts">
+                            <p class="text-muted">No popular posts yet</p>
+                        </div>
+                    </div>
+
+                    <!-- Newsletter Widget -->
+                    <div class="widget newsletter-widget">
+                        <h3 class="widget-title">Newsletter</h3>
+                        <p>Get the latest posts delivered to your inbox.</p>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email" class="form-control">
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </form>
+                    </div>
+
+                    <!-- Tags Widget -->
+                    <div class="widget">
+                        <h3 class="widget-title">Tags</h3>
+                        <div class="tags-cloud">
+                            <a href="#" class="tag">Design</a>
+                            <a href="#" class="tag">Development</a>
+                            <a href="#" class="tag">Tutorial</a>
+                            <a href="#" class="tag">Tips</a>
+                            <a href="#" class="tag">Inspiration</a>
+                            <a href="#" class="tag">News</a>
+                            <a href="#" class="tag">Review</a>
+                            <a href="#" class="tag">Guide</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>About Inkwell</h2>
+                    <p>Inkwell is a platform for writers, thinkers, and creators to share their stories with the world. We believe in the power of words to inspire, educate, and connect people across boundaries.</p>
+                    <p>Join our community of passionate writers and readers today.</p>
+                    <a href="register.html" class="btn btn-primary">Start Writing</a>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="statWriters">0</span>
+                        <span class="stat-label">Writers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="statArticles">0</span>
+                        <span class="stat-label">Articles</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="statReaders">1.2K</span>
+                        <span class="stat-label">Readers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="brand">
+                        <span class="brand-icon">✦</span> Inkwell
+                    </a>
+                    <p>Sharing stories that matter.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-github"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#articles">Articles</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Account</h4>
+                    <ul>
+                        <li><a href="login.html">Sign In</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="create-post.html">Write</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Inkwell. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
