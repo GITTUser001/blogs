@@ -1,19 +1,20 @@
 /* ===== CSS Variables ===== */
 :root {
-    --primary: #1a1a2e;
-    --accent: #e94560;
-    --accent-light: #ff6b6b;
-    --text-dark: #1a1a2e;
-    --text-light: #6c757d;
-    --bg-cream: #faf8f5;
-    --white: #ffffff;
-    --border: #e9ecef;
-    --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
-    --radius: 12px;
-    --radius-lg: 20px;
-    --transition: all 0.3s ease;
-    --font-heading: 'Playfair Display', Georgia, serif;
-    --font-body: 'Source Sans 3', -apple-system, sans-serif;
+    --primary: #1e3a5f;
+    --primary-dark: #152a45;
+    --accent: #4a6fa5;
+    --purple: #5c4d7d;
+    --text-dark: #2c3e50;
+    --text-medium: #546e7a;
+    --text-light: #78909c;
+    --bg-white: #ffffff;
+    --bg-light: #f5f7fa;
+    --border: #e1e8ed;
+    --shadow-md: 0 4px 12px rgba(30, 58, 95, 0.1);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --transition: all 0.2s ease;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 * {
@@ -23,10 +24,11 @@
 }
 
 body {
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.7;
+    font-family: var(--font-main);
+    font-size: 15px;
+    line-height: 1.6;
     color: var(--text-dark);
+    background-color: var(--bg-light);
 }
 
 a {
@@ -36,30 +38,29 @@ a {
 }
 
 h1 {
-    font-family: var(--font-heading);
+    font-family: var(--font-main);
     font-weight: 600;
     line-height: 1.3;
 }
 
 .btn {
-    font-family: var(--font-body);
+    font-family: var(--font-main);
     font-weight: 500;
-    padding: 10px 24px;
-    border-radius: 50px;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: var(--radius);
     transition: var(--transition);
     border: none;
     cursor: pointer;
 }
 
 .btn-primary {
-    background: var(--accent);
-    color: var(--white);
+    background: var(--primary);
+    color: var(--bg-white);
 }
 
 .btn-primary:hover {
-    background: var(--accent-light);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+    background: var(--primary-dark);
 }
 
 /* ===== Auth Page ===== */
@@ -68,88 +69,90 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px 20px;
-    background: linear-gradient(135deg, var(--bg-cream) 0%, #fff5f5 100%);
+    padding: 32px 20px;
 }
 
 .auth-container {
     width: 100%;
-    max-width: 450px;
+    max-width: 400px;
 }
 
 .auth-card {
-    background: var(--white);
+    background: var(--bg-white);
     border-radius: var(--radius-lg);
-    padding: 48px;
-    box-shadow: var(--shadow-lg);
+    padding: 40px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
 }
 
 .auth-header {
     text-align: center;
-    margin-bottom: 36px;
+    margin-bottom: 32px;
 }
 
 .auth-header .brand {
-    font-family: var(--font-heading);
-    font-size: 2rem;
+    font-size: 1.25rem;
     font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    margin-bottom: 24px;
+    gap: 6px;
+    margin-bottom: 20px;
     color: var(--primary);
 }
 
 .brand-icon {
-    color: var(--accent);
+    color: var(--purple);
 }
 
 .auth-header h1 {
-    font-size: 1.75rem;
-    margin-bottom: 8px;
+    font-size: 1.4rem;
+    margin-bottom: 6px;
 }
 
 .auth-header p {
-    color: var(--text-light);
+    color: var(--text-medium);
+    font-size: 14px;
 }
 
 .auth-form .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .auth-form label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     font-weight: 500;
+    font-size: 14px;
+    color: var(--text-dark);
 }
 
 .auth-form .form-control {
     width: 100%;
-    padding: 14px 18px;
-    border: 2px solid var(--border);
+    padding: 12px 14px;
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    font-size: 1rem;
+    font-size: 14px;
     transition: var(--transition);
-    font-family: var(--font-body);
+    font-family: var(--font-main);
 }
 
 .auth-form .form-control:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.1);
+    box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
     outline: none;
 }
 
 .auth-form .btn {
     width: 100%;
-    padding: 14px;
-    font-size: 1rem;
+    padding: 12px;
 }
 
 .auth-footer {
     text-align: center;
-    margin-top: 24px;
-    color: var(--text-light);
+    margin-top: 20px;
+    color: var(--text-medium);
+    font-size: 14px;
 }
 
 .auth-footer a {
@@ -157,30 +160,35 @@ h1 {
     font-weight: 500;
 }
 
+.auth-footer a:hover {
+    color: var(--primary);
+}
+
 .error-message {
-    background: #fee;
-    color: #c00;
-    padding: 12px;
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 10px 14px;
     border-radius: var(--radius);
-    margin-bottom: 20px;
-    font-size: 0.9rem;
+    margin-bottom: 18px;
+    font-size: 13px;
     display: none;
+    border: 1px solid #fecaca;
 }
 
 .success-message {
-    background: #efe;
-    color: #060;
-    padding: 12px;
+    background: #f0fdf4;
+    color: #16a34a;
+    padding: 10px 14px;
     border-radius: var(--radius);
-    margin-bottom: 20px;
-    font-size: 0.9rem;
+    margin-bottom: 18px;
+    font-size: 13px;
     display: none;
+    border: 1px solid #bbf7d0;
 }
 
 /* ===== Responsive ===== */
 @media (max-width: 576px) {
     .auth-card {
-        padding: 32px 24px;
+        padding: 28px 24px;
     }
 }
-

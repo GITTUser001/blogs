@@ -1,19 +1,19 @@
 /* ===== CSS Variables ===== */
 :root {
-    --primary: #1a1a2e;
-    --accent: #e94560;
-    --accent-light: #ff6b6b;
-    --text-dark: #1a1a2e;
-    --text-light: #6c757d;
-    --bg-cream: #faf8f5;
-    --white: #ffffff;
-    --border: #e9ecef;
-    --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    --radius: 12px;
-    --radius-lg: 20px;
-    --transition: all 0.3s ease;
-    --font-heading: 'Playfair Display', Georgia, serif;
-    --font-body: 'Source Sans 3', -apple-system, sans-serif;
+    --primary: #1e3a5f;
+    --primary-dark: #152a45;
+    --accent: #4a6fa5;
+    --purple: #5c4d7d;
+    --text-dark: #2c3e50;
+    --text-medium: #546e7a;
+    --bg-white: #ffffff;
+    --bg-light: #f5f7fa;
+    --border: #e1e8ed;
+    --shadow: 0 2px 8px rgba(30, 58, 95, 0.08);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --transition: all 0.2s ease;
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 * {
@@ -23,11 +23,11 @@
 }
 
 body {
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.7;
+    font-family: var(--font-main);
+    font-size: 15px;
+    line-height: 1.6;
     color: var(--text-dark);
-    background-color: var(--bg-cream);
+    background-color: var(--bg-light);
 }
 
 a {
@@ -37,41 +37,40 @@ a {
 }
 
 h1 {
-    font-family: var(--font-heading);
+    font-family: var(--font-main);
     font-weight: 600;
     line-height: 1.3;
 }
 
 .btn {
-    font-family: var(--font-body);
+    font-family: var(--font-main);
     font-weight: 500;
-    padding: 10px 24px;
-    border-radius: 50px;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: var(--radius);
     transition: var(--transition);
     border: none;
     cursor: pointer;
 }
 
 .btn-primary {
-    background: var(--accent);
-    color: var(--white);
+    background: var(--primary);
+    color: var(--bg-white);
 }
 
 .btn-primary:hover {
-    background: var(--accent-light);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(233, 69, 96, 0.4);
+    background: var(--primary-dark);
 }
 
 .btn-outline-primary {
-    border: 2px solid var(--primary);
-    color: var(--primary);
+    border: 1px solid var(--border);
+    color: var(--text-dark);
     background: transparent;
 }
 
 .btn-outline-primary:hover {
-    background: var(--primary);
-    color: var(--white);
+    background: var(--bg-light);
+    border-color: var(--primary);
 }
 
 /* ===== Header ===== */
@@ -81,113 +80,115 @@ h1 {
     left: 0;
     right: 0;
     z-index: 1000;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
 }
 
 .navbar {
-    padding: 15px 0;
+    padding: 12px 0;
 }
 
 .navbar-brand {
-    font-family: var(--font-heading);
-    font-size: 1.75rem;
+    font-size: 1.25rem;
     font-weight: 700;
     color: var(--primary) !important;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 }
 
 .brand-icon {
-    color: var(--accent);
-    font-size: 1.5rem;
+    color: var(--purple);
+    font-size: 1.1rem;
 }
 
 /* ===== Create Post Page ===== */
 .create-post-page {
-    padding-top: 100px;
+    padding-top: 80px;
     min-height: 100vh;
 }
 
 .create-post-container {
-    max-width: 800px;
+    max-width: 700px;
     margin: 0 auto;
-    padding: 40px 20px;
+    padding: 32px 20px;
 }
 
 .back-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     color: var(--accent);
     font-weight: 500;
-    margin-bottom: 24px;
+    font-size: 14px;
+    margin-bottom: 20px;
 }
 
 .back-link:hover {
-    gap: 12px;
+    color: var(--primary);
 }
 
 .create-post-card {
-    background: var(--white);
+    background: var(--bg-white);
     border-radius: var(--radius-lg);
-    padding: 48px;
-    box-shadow: var(--shadow);
+    padding: 36px;
+    border: 1px solid var(--border);
 }
 
 .create-post-card h1 {
-    margin-bottom: 32px;
+    font-size: 1.4rem;
+    margin-bottom: 28px;
 }
 
 .create-post-card .form-group {
-    margin-bottom: 24px;
+    margin-bottom: 20px;
 }
 
 .create-post-card label {
     display: block;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     font-weight: 500;
+    font-size: 14px;
 }
 
 .create-post-card .form-control,
 .create-post-card .form-select {
     width: 100%;
-    padding: 14px 18px;
-    border: 2px solid var(--border);
+    padding: 12px 14px;
+    border: 1px solid var(--border);
     border-radius: var(--radius);
-    font-size: 1rem;
+    font-size: 14px;
     transition: var(--transition);
-    font-family: var(--font-body);
+    font-family: var(--font-main);
 }
 
 .create-post-card .form-control:focus,
 .create-post-card .form-select:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.1);
+    box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.1);
     outline: none;
 }
 
 .create-post-card textarea {
-    min-height: 300px;
+    min-height: 240px;
     resize: vertical;
 }
 
 .form-actions {
     display: flex;
-    gap: 16px;
-    margin-top: 32px;
+    gap: 12px;
+    margin-top: 28px;
 }
 
 .error-message {
-    background: #fee;
-    color: #c00;
-    padding: 12px;
+    background: #fef2f2;
+    color: #dc2626;
+    padding: 10px 14px;
     border-radius: var(--radius);
-    margin-bottom: 20px;
-    font-size: 0.9rem;
+    margin-bottom: 18px;
+    font-size: 13px;
     display: none;
+    border: 1px solid #fecaca;
 }
 
 /* ===== Responsive ===== */
@@ -197,7 +198,7 @@ h1 {
     }
     
     .create-post-card textarea {
-        min-height: 200px;
+        min-height: 180px;
     }
     
     .form-actions {
@@ -208,4 +209,3 @@ h1 {
         width: 100%;
     }
 }
-

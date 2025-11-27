@@ -188,7 +188,14 @@ function getDefaultImage(category) {
         lifestyle: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?w=400&h=300&fit=crop',
         travel: 'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&h=300&fit=crop',
         food: 'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&h=300&fit=crop',
-        health: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop'
+        health: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop',
+        business: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop',
+        sports: 'https://images.unsplash.com/photo-1461896836934- voices08c5b7?w=400&h=300&fit=crop',
+        entertainment: 'https://images.unsplash.com/photo-1603190287605-e6ade32fa852?w=400&h=300&fit=crop',
+        education: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&h=300&fit=crop',
+        science: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=400&h=300&fit=crop',
+        fashion: 'https://images.unsplash.com/photo-1445205170230-053b83016050?w=400&h=300&fit=crop',
+        music: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&h=300&fit=crop'
     };
     return images[category] || 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=400&h=300&fit=crop';
 }
@@ -257,18 +264,12 @@ function updateStats() {
 function updateCategoryCounts() {
     const blogs = getBlogs();
     
-    const counts = {
-        all: blogs.length,
-        technology: blogs.filter(b => b.category === 'technology').length,
-        lifestyle: blogs.filter(b => b.category === 'lifestyle').length,
-        travel: blogs.filter(b => b.category === 'travel').length,
-        food: blogs.filter(b => b.category === 'food').length,
-        health: blogs.filter(b => b.category === 'health').length
-    };
+    const categories = ['all', 'technology', 'lifestyle', 'travel', 'food', 'health', 'business', 'sports', 'entertainment', 'education', 'science', 'fashion', 'music'];
     
-    Object.keys(counts).forEach(cat => {
+    categories.forEach(cat => {
+        const count = cat === 'all' ? blogs.length : blogs.filter(b => b.category === cat).length;
         const el = document.getElementById(`count${cat.charAt(0).toUpperCase() + cat.slice(1)}`);
-        if (el) el.textContent = counts[cat];
+        if (el) el.textContent = count;
     });
 }
 
